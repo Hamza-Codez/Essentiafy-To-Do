@@ -28,7 +28,6 @@ export default function TaskItem({
   onDelete,
   onStartFocus,
   onDragStart,
-  onDragOver,
   onDrop,
 }) {
   const priority = PRIORITIES[task.priority] || PRIORITIES.medium;
@@ -42,7 +41,6 @@ export default function TaskItem({
     onDragOver: (e) => {
       if (!canManualReorder) return;
       e.preventDefault();
-      onDragOver?.(task.id);
     },
     onDrop: (e) => {
       if (!canManualReorder) return;
@@ -51,14 +49,11 @@ export default function TaskItem({
     },
   };
 
-  const fumeTone = task.completed ? 'done' : task.priority || 'medium';
-
   if (viewMode === 'grid') {
     return (
       <li
         {...dragProps}
-        data-fume={fumeTone}
-        className={`task-fume-card group relative flex min-h-[185px] flex-col justify-between overflow-hidden rounded-md p-4 pt-5 sm:min-h-[220px] ${
+        className={`task-fume-card group relative flex min-h-[185px] flex-col justify-between overflow-hidden rounded-md p-4 sm:min-h-[220px] ${
           task.completed
             ? 'opacity-75 hover:opacity-95'
             : overdue
@@ -66,13 +61,6 @@ export default function TaskItem({
               : ''
         }`}
       >
-        {/* Subtle Top-Edge Priority Strip */}
-        <span
-          className={`fume-filament absolute left-3 right-3 top-0 h-[2px] rounded-b-sm transition-all ${
-            task.completed ? 'bg-success/60' : priority.barClass
-          }`}
-        />
-
         <div>
           {/* Top Row: Checkbox + Recurrence on left, Due Date + Drag Handle on right */}
           <div className="flex items-center justify-between gap-2">
@@ -255,7 +243,6 @@ export default function TaskItem({
   return (
     <li
       {...dragProps}
-      data-fume={fumeTone}
       className={`task-fume-card group relative overflow-hidden rounded-md px-4 py-3.5 pl-5 ${
         task.completed
           ? 'opacity-75 hover:opacity-95'

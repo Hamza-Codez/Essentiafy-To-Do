@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { playChime } from '../utils/ambientAudio';
-import { isDueToday, isOverdue } from '../utils/dateFormat';
+import { isOverdue } from '../utils/dateFormat';
 
 export function useReminderEngine(tasks, dispatch) {
   const [now, setNow] = useState(() => new Date());
@@ -37,11 +37,6 @@ export function useReminderEngine(tasks, dispatch) {
       return ts >= now.getTime() && ts <= horizon;
     });
   }, [tasks, now]);
-
-  const dueTodayCount = useMemo(
-    () => tasks.filter((t) => isDueToday(t, now)).length,
-    [tasks, now]
-  );
 
   // Fire an optional native Browser Notification summary on initial open if permission is already granted
   useEffect(() => {
@@ -118,7 +113,6 @@ export function useReminderEngine(tasks, dispatch) {
   return {
     overdueTasks,
     dueSoonTasks,
-    dueTodayCount,
     bannerDismissed,
     setBannerDismissed,
     liveAlerts,

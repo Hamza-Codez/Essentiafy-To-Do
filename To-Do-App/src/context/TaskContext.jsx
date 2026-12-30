@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useReducer } from 'react';
+import { createContext, useContext, useEffect, useMemo, useReducer } from 'react';
 import { createStarterTasks, createTask } from '../types/taskSchema';
 import { createInitialState, STORAGE_KEY, taskReducer } from './taskReducer';
 
@@ -61,12 +61,15 @@ export function TaskProvider({ children }) {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
-  const value = {
-    tasks: state.tasks,
-    canUndo: state.past.length > 0,
-    canRedo: state.future.length > 0,
-    dispatch,
-  };
+  const value = useMemo(
+    () => ({
+      tasks: state.tasks,
+      canUndo: state.past.length > 0,
+      canRedo: state.future.length > 0,
+      dispatch,
+    }),
+    [state.tasks, state.past.length, state.future.length]
+  );
 
   return <TaskContext.Provider value={value}>{children}</TaskContext.Provider>;
 }
